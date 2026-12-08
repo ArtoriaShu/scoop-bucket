@@ -15,6 +15,27 @@
             "ParcelZip"
         ]
     ],
+    "uninstaller": {
+        "script": [
+            "if ($cmd -eq 'uninstall') {",
+            "    # Only clean up Explorer integration that points at this Scoop install, so an installer copy keeps its own.",
+            "    $appRoot = (Split-Path $dir -Parent) + '\\'",
+            "    $refs = @(",
+            "        'HKCU:\\Software\\Classes\\*\\shell\\ParcelZip\\shell\\01_open\\command',",
+            "        'HKCU:\\Software\\Classes\\ParcelZip.Archive\\shell\\open\\command',",
+            "        'HKCU:\\Software\\Classes\\CLSID\\{8A4E6F1D-9B2C-4E7A-A1D3-5C8F2E4B7A90}\\InprocServer32'",
+            "    ) | ForEach-Object { (Get-ItemProperty -LiteralPath $_ -ErrorAction SilentlyContinue).'(default)' }",
+            "    try { $refs += Get-AppxPackage -Name 'ParcelZip.ShellExtension*' -ErrorAction Stop | ForEach-Object { $_.InstallLocation } } catch { }",
+            "    if ($refs | Where-Object { $_ -and $_.IndexOf($appRoot, [StringComparison]::OrdinalIgnoreCase) -ge 0 }) {",
+            "        Start-Process -FilePath \"$dir\\ParcelZip.exe\" -ArgumentList '--uninstall-cleanup' -Wait -WindowStyle Hidden",
+            "    }",
+            "}"
+        ]
+    },
+    "notes": [
+        "Turn on the Explorer right-click menu and file associations in ParcelZip Settings.",
+        "'scoop uninstall parcelzip' removes them again; 'scoop update' keeps them."
+    ],
     "checkver": "github",
     "autoupdate": {
         "architecture": {
