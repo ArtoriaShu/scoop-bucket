@@ -1,12 +1,12 @@
 {
-    "version": "1.5.1",
+    "version": "1.5.2",
     "description": "Archive manager with nested archive browsing and file previews",
     "homepage": "https://github.com/ArtoriaShu/ParcelZip",
     "license": "GPL-3.0-only",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/ArtoriaShu/ParcelZip/releases/download/v1.5.1/ParcelZip-1.5.1-windows-x64-portable.zip",
-            "hash": "3d7b280352f5d3e21a808bd38d85b427876935da6553fd1301dcfbd4d1075723"
+            "url": "https://github.com/ArtoriaShu/ParcelZip/releases/download/v1.5.2/ParcelZip-1.5.2-windows-x64-portable.zip",
+            "hash": "eca41f2853f44c290c87928ec4ca38b2e7be868ce720118913ed427f4ea69301"
         }
     },
     "shortcuts": [
